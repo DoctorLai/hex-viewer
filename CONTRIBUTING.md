@@ -25,7 +25,7 @@ participating, you are expected to uphold it.
    git clone https://github.com/<your-username>/hex-viewer.git
    cd hex-viewer
    ```
-2. **Install** dependencies (Node.js `>=18` is required):
+2. **Install** dependencies (Node.js `^22.22.2 || ^24.15.0 || >=26.0.0` is required):
    ```bash
    npm install
    ```
