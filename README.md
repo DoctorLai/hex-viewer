@@ -4,7 +4,7 @@
 [![Coverage](https://github.com/DoctorLai/hex-viewer/actions/workflows/coverage.yaml/badge.svg)](https://github.com/DoctorLai/hex-viewer/actions/workflows/coverage.yaml)
 [![Deploy](https://github.com/DoctorLai/hex-viewer/actions/workflows/deploy-pages.yaml/badge.svg)](https://github.com/DoctorLai/hex-viewer/actions/workflows/deploy-pages.yaml)
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/hex-viewer)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15.0%20%7C%7C%20%3E%3D26.0.0-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?logo=prettier&logoColor=white)](https://prettier.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fhex-viewer%2Fbadges%2F.github%2Fbadges%2Fjavascript.json)](https://github.com/DoctorLai/hex-viewer/search?l=javascript)
@@ -43,7 +43,7 @@ The live demo is deployed here:
 
 ## Installation
 
-To run the app locally:
+To run the app locally, use Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`:
 
 1. Clone the repository:
 
