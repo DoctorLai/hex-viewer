@@ -25,6 +25,12 @@ by date instead.
 - The page's `lang` attribute now follows the selected interface language
   instead of always being English, so screen readers use the right language.
 
+### Removed
+
+- The `deploy` script and its `gh-pages` dependency. The script pushed to a
+  `gh-pages` branch that the site does not use; the Deploy workflow publishes
+  the site after CI passes on `main`.
+
 ## 2026-07-09
 
 ### Added
