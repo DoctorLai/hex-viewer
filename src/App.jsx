@@ -9,7 +9,7 @@ import {
 import { LANGUAGES, getInitialLanguage, getDirection, translate } from "./i18n";
 
 export default function App() {
-  const appDate = "2026-07-09";
+  const appDate = "2026-12-18";
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem("darkMode");
     return saved === "true";

@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 This project does not maintain numbered releases. Changelog entries are grouped
 by date instead.
 
+## 2026-12-18
+
+### Added
+
+- Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and
+  Google AdSense in production builds. Each can be switched on or off in
+  `site.config.json`, which also sets the AdSense client ID.
+
+### Changed
+
+- `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
+  live site.
+
 ## 2026-07-09
 
 ### Added
