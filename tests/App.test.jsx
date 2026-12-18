@@ -29,7 +29,7 @@ test("renders Hex Viewer UI", () => {
 
 test("renders the date-based version in the footer", () => {
   render(<App />);
-  expect(screen.getByText("Version: 2026-07-09")).toBeInTheDocument();
+  expect(screen.getByText("Version: 2026-12-18")).toBeInTheDocument();
 });
 
 describe("file loading", () => {

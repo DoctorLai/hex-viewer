@@ -59,7 +59,7 @@ export default [
   {
     files: ["*.config.js", "vite.config.js", "scripts/**/*.{js,mjs}"],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 2025,
       sourceType: "module",
       globals: {
         ...globals.node,
