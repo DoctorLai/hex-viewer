@@ -67,12 +67,14 @@ describe("dark mode", () => {
 describe("language selection", () => {
   it("switches the UI language and persists it", () => {
     render(<App />);
+    expect(document.documentElement.lang).toBe("en");
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: "es" },
     });
 
     expect(screen.getByText(/Visor Hexadecimal Simple/)).toBeInTheDocument();
     expect(localStorage.getItem("language")).toBe("es");
+    expect(document.documentElement.lang).toBe("es");
   });
 });
 

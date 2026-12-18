@@ -60,7 +60,6 @@ participating, you are expected to uphold it.
 | `npm run format:fix`       | Auto-format the codebase with Prettier.                |
 | `npm run check`            | Run format, lint, coverage, and build together.        |
 | `npm run locales:generate` | Regenerate `src/locales/*.json` from the generator.    |
-| `npm run deploy`           | Build and deploy to GitHub Pages.                      |
 
 ## Coding Standards
 

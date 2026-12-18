@@ -41,6 +41,10 @@ The live demo is deployed here:
 
 - [GitHub Pages: Hex Viewer](https://doctorlai.github.io/hex-viewer/)
 
+The [Deploy workflow](./.github/workflows/deploy-pages.yaml) publishes it
+automatically after CI passes on `main`. To redeploy by hand, run that workflow
+from the Actions tab.
+
 ## Installation
 
 To run the app locally, use Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`:
@@ -104,7 +108,6 @@ npm run check
 | `npm run format:fix`       | Auto-format the codebase.                               |
 | `npm run check`            | Run format, lint, coverage, and build together.         |
 | `npm run locales:generate` | Regenerate `src/locales/*.json` translation files.      |
-| `npm run deploy`           | Build and deploy to GitHub Pages.                       |
 
 ## Usage
 

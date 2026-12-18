@@ -18,6 +18,19 @@ by date instead.
 - `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
   live site.
 
+### Fixed
+
+- Hex search now matches on byte boundaries, so searching `56` no longer finds
+  the bytes `05 6c`.
+- The page's `lang` attribute now follows the selected interface language
+  instead of always being English, so screen readers use the right language.
+
+### Removed
+
+- The `deploy` script and its `gh-pages` dependency. The script pushed to a
+  `gh-pages` branch that the site does not use; the Deploy workflow publishes
+  the site after CI passes on `main`.
+
 ## 2026-07-09
 
 ### Added
