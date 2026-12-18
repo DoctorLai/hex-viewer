@@ -90,6 +90,14 @@ describe("filterRows", () => {
     expect(filterRows(rows, "FF")).toHaveLength(1);
   });
 
+  it("matches hex only on byte boundaries", () => {
+    // "56" spans two bytes in "05 6c" but is a whole byte in "05 6c 56".
+    const misaligned = parseHexData(new Uint8Array([0x05, 0x6c]).buffer);
+    const aligned = parseHexData(new Uint8Array([0x05, 0x6c, 0x56]).buffer);
+    expect(filterRows(misaligned, "56")).toHaveLength(0);
+    expect(filterRows(aligned, "56")).toHaveLength(1);
+  });
+
   it("matches ASCII text", () => {
     expect(filterRows(rows, "Hello")).toHaveLength(1);
     expect(filterRows(rows, "hello")).toHaveLength(1);

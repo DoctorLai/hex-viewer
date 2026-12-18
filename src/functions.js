@@ -35,8 +35,18 @@ export function formatHexDump(rows) {
     .join("\n");
 }
 
-// Filter rows by a free-text query. Hex is matched ignoring spaces/case (so
-// "48656c" matches "48 65 6c"), while ASCII and offset are matched as typed.
+// True if `needle` occurs in `hex` (two digits per byte, no spaces) starting
+// on a byte boundary.
+function includesAtByteBoundary(hex, needle) {
+  for (let i = hex.indexOf(needle); i !== -1; i = hex.indexOf(needle, i + 1)) {
+    if (i % 2 === 0) return true;
+  }
+  return false;
+}
+
+// Filter rows by a free-text query. Hex is matched on byte boundaries, ignoring
+// spaces/case (so "48656c" matches "48 65 6c", but "56" does not match "05 6c"),
+// while ASCII and offset are matched as typed.
 export function filterRows(rows, query) {
   const raw = (query || "").trim().toLowerCase();
   if (!raw) return rows;
@@ -44,7 +54,7 @@ export function filterRows(rows, query) {
   return rows.filter((row) => {
     const hexNormalized = row.hex.replace(/\s+/g, "").toLowerCase();
     return (
-      hexNormalized.includes(hexQuery) ||
+      includesAtByteBoundary(hexNormalized, hexQuery) ||
       row.ascii.toLowerCase().includes(raw) ||
       row.offset.toLowerCase().includes(raw)
     );

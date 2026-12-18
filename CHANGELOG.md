@@ -18,6 +18,11 @@ by date instead.
 - `PRIVACY.md` now describes the Google Analytics and AdSense scripts on the
   live site.
 
+### Fixed
+
+- Hex search now matches on byte boundaries, so searching `56` no longer finds
+  the bytes `05 6c`.
+
 ## 2026-07-09
 
 ### Added
