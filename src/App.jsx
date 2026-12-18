@@ -29,6 +29,7 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem("language", lang);
+    document.documentElement.lang = lang;
   }, [lang]);
 
   const filteredData = useMemo(
