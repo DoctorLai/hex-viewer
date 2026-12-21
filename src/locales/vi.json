@@ -1,5 +1,7 @@
 {
   "appTitle": "Trình Xem Hex Đơn Giản",
+  "description": "Xem tệp ở dạng thập lục phân và ASCII trong trình duyệt mà không cần tải lên. Tìm theo byte, văn bản hoặc độ lệch, rồi sao chép hoặc tải bản kết xuất hex xuống.",
+  "keywords": "trình xem hex, tệp nhị phân, kết xuất thập lục phân, ASCII, tìm kiếm hex",
   "uploadPrompt": "Hoặc kéo và thả tệp vào đây",
   "file": "Tệp",
   "size": "Kích thước",

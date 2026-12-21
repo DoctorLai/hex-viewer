@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-21_
 
 **Hex Viewer** is designed with privacy as a first principle.
 
@@ -24,9 +24,10 @@ preferences between visits:
 | `darkMode` | Whether light or dark mode is enabled. |
 | `language` | Your selected interface language.      |
 
-This data stays on your device and can be cleared at any time by clearing your
-browser's site data. There is no account system, and these preferences are never
-transmitted.
+Clear your browser's site data to remove these preferences. There is no account
+system. The page URL identifies the interface language (for example,
+`/hex-viewer/zh/` for Simplified Chinese), so the host and Google services
+may see that language when they receive the URL.
 
 ## Analytics and advertising
 

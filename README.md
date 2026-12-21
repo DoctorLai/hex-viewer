@@ -17,9 +17,8 @@
 [![Stars](https://img.shields.io/github/stars/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/stargazers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/watchers)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/hex-viewer)
 
-A simple React web app that lets you upload or drag & drop any file and view its contents in **hexadecimal and ASCII format**. The project is available in **26 languages**, supports **dark mode**, is fully tested with Vitest, and can be easily deployed to GitHub Pages.
+Open a file or drop it into Hex Viewer to see its contents in **hexadecimal and ASCII**. The viewer reads files locally in your browser and supports **26 languages** and **dark mode**.
 
 <img width="1028" height="786" alt="image" src="https://github.com/user-attachments/assets/3cacd4ea-1236-4112-8115-eca506717d34" />
 
@@ -90,7 +89,7 @@ npm run format:fix  # Automatically fix formatting
 npm run check
 ```
 
-7. Open [http://localhost:5173/](http://localhost:5173/) in your browser.
+7. Open [http://localhost:5173/hex-viewer/](http://localhost:5173/hex-viewer/) in your browser.
 
 ## Available Scripts
 
@@ -121,8 +120,16 @@ npm run check
 
 ## Internationalization
 
-Hex Viewer ships with **26 UI languages**, including Traditional Chinese. Translation
-strings live in [`src/locales/`](./src/locales) and are generated from a single
+`npm run build` writes English HTML to `dist/index.html` and a page for each
+other language, such as `dist/zh/index.html` for [Simplified Chinese](https://doctorlai.github.io/hex-viewer/zh/).
+View Page Source shows the translated interface, title, description, keywords,
+canonical URL and `hreflang` links before JavaScript runs.
+
+A language-specific URL takes precedence over the saved preference. At the
+site root, the app uses the saved language or detects the browser language.
+Switching languages updates the URL without reloading the file.
+
+Translation strings live in [`src/locales/`](./src/locales) and are generated from a single
 source of truth in [`scripts/generate-locales.mjs`](./scripts/generate-locales.mjs).
 To add or update a translation, edit the generator and run:
 
@@ -134,7 +141,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md#adding-or-updating-translations) for det
 
 ## Analytics and ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the
+Production builds add two Google scripts to the `<head>` of each page: the
 [shared Google Analytics script](https://doctorlai.github.io/ga.js) for
 `doctorlai.github.io` and the Google AdSense loader. The deployed site and
 `npm run preview` include them; `npm run dev` does not. Configure them in

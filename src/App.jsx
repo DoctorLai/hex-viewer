@@ -1,4 +1,3 @@
-import "./App.css";
 import { useState, useEffect, useMemo } from "react";
 import {
   parseHexData,
@@ -6,16 +5,22 @@ import {
   formatHexDump,
   filterRows,
 } from "./functions";
-import { LANGUAGES, getInitialLanguage, getDirection, translate } from "./i18n";
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGES,
+  getDirection,
+  languageUrl,
+  setPageLanguage,
+  translate,
+} from "./i18n";
 
-export default function App() {
-  const appDate = "2026-12-18";
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("darkMode");
-    return saved === "true";
-  });
-
-  const [lang, setLang] = useState(() => getInitialLanguage());
+export default function App({
+  initialLanguage = DEFAULT_LANGUAGE,
+  initialDarkMode = false,
+}) {
+  const appDate = "2026-12-21";
+  const [darkMode, setDarkMode] = useState(initialDarkMode);
+  const [lang, setLang] = useState(initialLanguage);
   const [hexData, setHexData] = useState([]);
   const [fileInfo, setFileInfo] = useState(null);
   const [query, setQuery] = useState("");
@@ -29,7 +34,16 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem("language", lang);
-    document.documentElement.lang = lang;
+    setPageLanguage(document, lang);
+    const { pathname } = languageUrl(lang);
+    if (location.pathname !== pathname) {
+      // Keep the open file and search state when switching languages.
+      history.replaceState(
+        history.state,
+        "",
+        pathname + location.search + location.hash,
+      );
+    }
   }, [lang]);
 
   const filteredData = useMemo(

@@ -4,6 +4,8 @@
 // scripts/generate-locales.mjs. English (`en`) is the source of truth and is
 // used as a fallback for any missing key or unsupported language.
 
+import { homepage } from "../package.json";
+
 // Eagerly import every locale JSON file so the bundler can tree-shake and
 // inline them. `import.meta.glob` is provided by Vite (and Vitest).
 const modules = import.meta.glob("./locales/*.json", {
@@ -20,6 +22,7 @@ for (const path in modules) {
 }
 
 export const DEFAULT_LANGUAGE = "en";
+const siteUrl = new URL(`${homepage}/`);
 
 // Ordered list of supported languages with their native display names. Only
 // languages that have a matching locale file are exposed.
@@ -56,7 +59,7 @@ export const LANGUAGES = [
 const RTL_LANGUAGES = new Set(["ar", "ur"]);
 
 export function isSupported(lang) {
-  return Boolean(lang && translations[lang]);
+  return Object.hasOwn(translations, lang);
 }
 
 export function getDirection(lang) {
@@ -85,8 +88,29 @@ export function getStoredLanguage() {
   return isSupported(saved) ? saved : null;
 }
 
+export function languageDirectory(lang) {
+  return lang === DEFAULT_LANGUAGE ? "" : `${lang}/`;
+}
+
+export function languageUrl(lang) {
+  return new URL(languageDirectory(lang), siteUrl);
+}
+
+export function languageFromPath(pathname) {
+  if (!pathname.startsWith(siteUrl.pathname)) return null;
+  const code = pathname
+    .slice(siteUrl.pathname.length)
+    .replace(/\/(index\.html)?$/, "");
+  return isSupported(code) ? code : null;
+}
+
 export function getInitialLanguage() {
-  return getStoredLanguage() || detectLanguage();
+  if (typeof window === "undefined") return DEFAULT_LANGUAGE;
+  return (
+    languageFromPath(location.pathname) ||
+    getStoredLanguage() ||
+    detectLanguage()
+  );
 }
 
 // Translate a key for the given language, falling back to English then the key.
@@ -95,6 +119,17 @@ export function translate(lang, key) {
   if (table && key in table) return table[key];
   const fallback = translations[DEFAULT_LANGUAGE];
   return fallback && key in fallback ? fallback[key] : key;
+}
+
+// Use the same metadata in the static HTML and after a language switch.
+export function setPageLanguage(doc, lang) {
+  doc.documentElement.lang = lang;
+  doc.documentElement.dir = getDirection(lang);
+  doc.title = translate(lang, "appTitle");
+  for (const name of ["description", "keywords"]) {
+    doc.querySelector(`meta[name="${name}"]`).content = translate(lang, name);
+  }
+  doc.querySelector('link[rel="canonical"]').href = languageUrl(lang).href;
 }
 
 export { translations };

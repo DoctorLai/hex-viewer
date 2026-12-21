@@ -1,5 +1,7 @@
 {
   "appTitle": "Simple Hex Viewer",
+  "description": "View files as hexadecimal bytes and ASCII in your browser without uploading them. Search by hex, text or offset, then copy or download the hex dump.",
+  "keywords": "hex viewer, binary file viewer, hex dump, ASCII, hex search",
   "uploadPrompt": "Or drag & drop a file here",
   "file": "File",
   "size": "Size",

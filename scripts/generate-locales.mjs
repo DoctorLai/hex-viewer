@@ -15,6 +15,9 @@ const outDir = resolve(__dirname, "../src/locales");
 const data = {
   en: {
     appTitle: "Simple Hex Viewer",
+    description:
+      "View files as hexadecimal bytes and ASCII in your browser without uploading them. Search by hex, text or offset, then copy or download the hex dump.",
+    keywords: "hex viewer, binary file viewer, hex dump, ASCII, hex search",
     uploadPrompt: "Or drag & drop a file here",
     file: "File",
     size: "Size",
@@ -36,6 +39,9 @@ const data = {
   },
   zh: {
     appTitle: "简易十六进制查看器",
+    description:
+      "在浏览器中以十六进制和 ASCII 查看本地文件，无需上传。可按十六进制、文本或偏移量搜索，并复制或下载十六进制转储。",
+    keywords: "十六进制查看器, 二进制文件, 十六进制转储, ASCII, 十六进制搜索",
     uploadPrompt: "或将文件拖放到此处",
     file: "文件",
     size: "大小",
@@ -57,6 +63,9 @@ const data = {
   },
   "zh-tw": {
     appTitle: "簡易十六進位檢視器",
+    description:
+      "在瀏覽器中以十六進位和 ASCII 檢視本機檔案，無須上傳。可依十六進位、文字或位移搜尋，並複製或下載十六進位傾印。",
+    keywords: "十六進位檢視器, 二進位檔案, 十六進位傾印, ASCII, 十六進位搜尋",
     uploadPrompt: "或將檔案拖放到這裡",
     file: "檔案",
     size: "大小",
@@ -78,6 +87,9 @@ const data = {
   },
   hi: {
     appTitle: "सरल हेक्स व्यूअर",
+    description:
+      "फ़ाइल अपलोड किए बिना ब्राउज़र में उसके बाइट हेक्स और ASCII में देखें। हेक्स, टेक्स्ट या ऑफ़सेट से खोजें और हेक्स डंप कॉपी या डाउनलोड करें।",
+    keywords: "हेक्स व्यूअर, बाइनरी फ़ाइल, हेक्स डंप, ASCII, हेक्स खोज",
     uploadPrompt: "या फ़ाइल यहाँ खींचें और छोड़ें",
     file: "फ़ाइल",
     size: "आकार",
@@ -99,6 +111,10 @@ const data = {
   },
   es: {
     appTitle: "Visor Hexadecimal Simple",
+    description:
+      "Visualiza archivos en hexadecimal y ASCII en el navegador sin subirlos. Busca por bytes, texto o desplazamiento y copia o descarga el volcado hexadecimal.",
+    keywords:
+      "visor hexadecimal, archivos binarios, volcado hexadecimal, ASCII, búsqueda hexadecimal",
     uploadPrompt: "O arrastra y suelta un archivo aquí",
     file: "Archivo",
     size: "Tamaño",
@@ -120,6 +136,10 @@ const data = {
   },
   fr: {
     appTitle: "Visionneuse Hexadécimale Simple",
+    description:
+      "Affichez vos fichiers en hexadécimal et en ASCII dans le navigateur sans les envoyer. Recherchez des octets, du texte ou un décalage, puis copiez ou téléchargez le résultat.",
+    keywords:
+      "visionneuse hexadécimale, fichier binaire, vidage hexadécimal, ASCII, recherche hexadécimale",
     uploadPrompt: "Ou glissez-déposez un fichier ici",
     file: "Fichier",
     size: "Taille",
@@ -141,6 +161,10 @@ const data = {
   },
   ar: {
     appTitle: "عارض سداسي عشري بسيط",
+    description:
+      "اعرض الملفات بالنظام السداسي العشري وبتنسيق ASCII في متصفحك دون رفعها. ابحث عن بايتات أو نص أو إزاحة، ثم انسخ التفريغ السداسي العشري أو نزّله.",
+    keywords:
+      "عارض سداسي عشري, ملفات ثنائية, تفريغ سداسي عشري, ASCII, بحث سداسي عشري",
     uploadPrompt: "أو اسحب وأفلت ملفًا هنا",
     file: "الملف",
     size: "الحجم",
@@ -162,6 +186,9 @@ const data = {
   },
   bn: {
     appTitle: "সরল হেক্স ভিউয়ার",
+    description:
+      "ফাইল আপলোড না করেই ব্রাউজারে হেক্স ও ASCII আকারে দেখুন। হেক্স, টেক্সট বা অফসেট দিয়ে খুঁজুন এবং হেক্স ডাম্প কপি বা ডাউনলোড করুন।",
+    keywords: "হেক্স ভিউয়ার, বাইনারি ফাইল, হেক্স ডাম্প, ASCII, হেক্স অনুসন্ধান",
     uploadPrompt: "অথবা এখানে একটি ফাইল টেনে আনুন",
     file: "ফাইল",
     size: "আকার",
@@ -183,6 +210,10 @@ const data = {
   },
   pt: {
     appTitle: "Visualizador Hexadecimal Simples",
+    description:
+      "Veja arquivos em hexadecimal e ASCII no navegador sem precisar enviá-los. Pesquise por bytes, texto ou deslocamento e copie ou baixe o despejo hexadecimal.",
+    keywords:
+      "visualizador hexadecimal, arquivo binário, despejo hexadecimal, ASCII, busca hexadecimal",
     uploadPrompt: "Ou arraste e solte um arquivo aqui",
     file: "Arquivo",
     size: "Tamanho",
@@ -204,6 +235,10 @@ const data = {
   },
   ru: {
     appTitle: "Простой HEX-просмотрщик",
+    description:
+      "Просматривайте файлы в браузере в формате HEX и ASCII без отправки на сервер. Ищите байты, текст или смещение, копируйте или скачивайте шестнадцатеричный дамп.",
+    keywords:
+      "просмотр HEX, двоичные файлы, шестнадцатеричный дамп, ASCII, поиск байтов",
     uploadPrompt: "Или перетащите файл сюда",
     file: "Файл",
     size: "Размер",
@@ -225,6 +260,9 @@ const data = {
   },
   ur: {
     appTitle: "سادہ ہیکس ویور",
+    description:
+      "فائلیں اپ لوڈ کیے بغیر براؤزر میں ہیکس اور ASCII کی شکل میں دیکھیں۔ ہیکس، متن یا آفسیٹ سے تلاش کریں اور ہیکس ڈمپ کاپی یا ڈاؤن لوڈ کریں۔",
+    keywords: "ہیکس ویور, بائنری فائل, ہیکس ڈمپ, ASCII, ہیکس تلاش",
     uploadPrompt: "یا کوئی فائل یہاں گھسیٹ کر چھوڑیں",
     file: "فائل",
     size: "سائز",
@@ -246,6 +284,10 @@ const data = {
   },
   id: {
     appTitle: "Penampil Hex Sederhana",
+    description:
+      "Lihat berkas dalam format heksadesimal dan ASCII di peramban tanpa mengunggahnya. Cari berdasarkan byte, teks, atau offset, lalu salin atau unduh hasilnya.",
+    keywords:
+      "penampil heksadesimal, berkas biner, hex dump, ASCII, pencarian heksadesimal",
     uploadPrompt: "Atau seret & lepas file di sini",
     file: "Berkas",
     size: "Ukuran",
@@ -267,6 +309,9 @@ const data = {
   },
   de: {
     appTitle: "Einfacher Hex-Betrachter",
+    description:
+      "Dateien ohne Upload im Browser als Hexadezimalwerte und ASCII anzeigen. Nach Bytes, Text oder Offset suchen und den Hexdump kopieren oder herunterladen.",
+    keywords: "Hex-Betrachter, Binärdateien, Hexdump, ASCII, Hex-Suche",
     uploadPrompt: "Oder Datei hierher ziehen",
     file: "Datei",
     size: "Größe",
@@ -288,6 +333,9 @@ const data = {
   },
   ja: {
     appTitle: "シンプルな16進ビューア",
+    description:
+      "ファイルをアップロードせずに、ブラウザーでバイト列を16進数とASCIIで表示します。16進数、テキスト、オフセットで検索し、16進ダンプをコピーまたはダウンロードできます。",
+    keywords: "16進ビューア, バイナリファイル, 16進ダンプ, ASCII, 16進数検索",
     uploadPrompt: "またはファイルをここにドラッグ＆ドロップ",
     file: "ファイル",
     size: "サイズ",
@@ -309,6 +357,10 @@ const data = {
   },
   sw: {
     appTitle: "Kionyeshi Hex Rahisi",
+    description:
+      "Tazama faili katika muundo wa heksadesimali na ASCII kwenye kivinjari bila kuzipakia. Tafuta baiti, maandishi au nafasi, kisha nakili au pakua matokeo.",
+    keywords:
+      "kionyeshi cha heksadesimali, faili za jozi, hex dump, ASCII, utafutaji wa heksadesimali",
     uploadPrompt: "Au buruta na uangushe faili hapa",
     file: "Faili",
     size: "Ukubwa",
@@ -330,6 +382,9 @@ const data = {
   },
   mr: {
     appTitle: "सोपा हेक्स व्ह्यूअर",
+    description:
+      "फाइल अपलोड न करता ब्राउझरमध्ये तिचे बाइट हेक्स आणि ASCII स्वरूपात पहा. हेक्स, मजकूर किंवा ऑफसेटनुसार शोधा आणि हेक्स डंप कॉपी किंवा डाउनलोड करा.",
+    keywords: "हेक्स व्ह्यूअर, बायनरी फाइल, हेक्स डंप, ASCII, हेक्स शोध",
     uploadPrompt: "किंवा फाईल येथे ड्रॅग करा",
     file: "फाईल",
     size: "आकार",
@@ -351,6 +406,9 @@ const data = {
   },
   te: {
     appTitle: "సరళ హెక్స్ వ్యూయర్",
+    description:
+      "ఫైళ్లను అప్‌లోడ్ చేయకుండానే బ్రౌజర్‌లో హెక్స్ మరియు ASCII రూపంలో చూడండి. హెక్స్, టెక్స్ట్ లేదా ఆఫ్‌సెట్‌తో వెతికి హెక్స్ డంప్‌ను కాపీ చేయండి లేదా డౌన్‌లోడ్ చేసుకోండి.",
+    keywords: "హెక్స్ వ్యూయర్, బైనరీ ఫైల్, హెక్స్ డంప్, ASCII, హెక్స్ శోధన",
     uploadPrompt: "లేదా ఫైల్‌ను ఇక్కడ లాగి వదలండి",
     file: "ఫైల్",
     size: "పరిమాణం",
@@ -372,6 +430,10 @@ const data = {
   },
   tr: {
     appTitle: "Basit Hex Görüntüleyici",
+    description:
+      "Dosyaları yüklemeden tarayıcınızda onaltılık ve ASCII biçiminde görüntüleyin. Bayt, metin veya ofset arayın, ardından hex dökümünü kopyalayın veya indirin.",
+    keywords:
+      "hex görüntüleyici, ikili dosya, onaltılık döküm, ASCII, hex arama",
     uploadPrompt: "Veya bir dosyayı buraya sürükleyip bırakın",
     file: "Dosya",
     size: "Boyut",
@@ -393,6 +455,9 @@ const data = {
   },
   ta: {
     appTitle: "எளிய ஹெக்ஸ் காட்சியாளர்",
+    description:
+      "கோப்புகளைப் பதிவேற்றாமல் உலாவியில் ஹெக்ஸ் மற்றும் ASCII வடிவில் காணுங்கள். ஹெக்ஸ், உரை அல்லது ஆஃப்செட் மூலம் தேடி ஹெக்ஸ் டம்பை நகலெடுக்கலாம் அல்லது பதிவிறக்கலாம்.",
+    keywords: "ஹெக்ஸ் காட்சியாளர், இருமக் கோப்பு, ஹெக்ஸ் டம்ப், ASCII, ஹெக்ஸ் தேடல்",
     uploadPrompt: "அல்லது கோப்பை இங்கே இழுத்து விடவும்",
     file: "கோப்பு",
     size: "அளவு",
@@ -414,6 +479,9 @@ const data = {
   },
   ko: {
     appTitle: "간단한 헥스 뷰어",
+    description:
+      "파일을 업로드하지 않고 브라우저에서 16진수와 ASCII로 확인하세요. 16진수, 텍스트 또는 오프셋으로 검색하고 16진수 덤프를 복사하거나 다운로드할 수 있습니다.",
+    keywords: "헥스 뷰어, 바이너리 파일, 16진수 덤프, ASCII, 16진수 검색",
     uploadPrompt: "또는 여기에 파일을 끌어다 놓으세요",
     file: "파일",
     size: "크기",
@@ -435,6 +503,10 @@ const data = {
   },
   vi: {
     appTitle: "Trình Xem Hex Đơn Giản",
+    description:
+      "Xem tệp ở dạng thập lục phân và ASCII trong trình duyệt mà không cần tải lên. Tìm theo byte, văn bản hoặc độ lệch, rồi sao chép hoặc tải bản kết xuất hex xuống.",
+    keywords:
+      "trình xem hex, tệp nhị phân, kết xuất thập lục phân, ASCII, tìm kiếm hex",
     uploadPrompt: "Hoặc kéo và thả tệp vào đây",
     file: "Tệp",
     size: "Kích thước",
@@ -456,6 +528,10 @@ const data = {
   },
   it: {
     appTitle: "Visualizzatore Esadecimale Semplice",
+    description:
+      "Visualizza i file in esadecimale e ASCII nel browser senza caricarli sul server. Cerca byte, testo o offset e copia o scarica il dump esadecimale.",
+    keywords:
+      "visualizzatore esadecimale, file binari, dump esadecimale, ASCII, ricerca esadecimale",
     uploadPrompt: "Oppure trascina e rilascia un file qui",
     file: "File",
     size: "Dimensione",
@@ -477,6 +553,10 @@ const data = {
   },
   th: {
     appTitle: "โปรแกรมดูเลขฐานสิบหกอย่างง่าย",
+    description:
+      "ดูไฟล์ในรูปแบบเลขฐานสิบหกและ ASCII ในเบราว์เซอร์โดยไม่ต้องอัปโหลด ค้นหาด้วยเลขฐานสิบหก ข้อความ หรือออฟเซ็ต แล้วคัดลอกหรือดาวน์โหลดข้อมูลเลขฐานสิบหก",
+    keywords:
+      "โปรแกรมดูเลขฐานสิบหก, ไฟล์ไบนารี, ข้อมูลเลขฐานสิบหก, ASCII, ค้นหาเลขฐานสิบหก",
     uploadPrompt: "หรือลากและวางไฟล์ที่นี่",
     file: "ไฟล์",
     size: "ขนาด",
@@ -498,6 +578,10 @@ const data = {
   },
   pl: {
     appTitle: "Prosta Przeglądarka Hex",
+    description:
+      "Przeglądaj pliki w formacie szesnastkowym i ASCII bez wysyłania ich na serwer. Szukaj bajtów, tekstu lub przesunięcia, a następnie skopiuj lub pobierz zrzut.",
+    keywords:
+      "przeglądarka hex, pliki binarne, zrzut szesnastkowy, ASCII, wyszukiwanie bajtów",
     uploadPrompt: "Lub przeciągnij i upuść plik tutaj",
     file: "Plik",
     size: "Rozmiar",
@@ -519,6 +603,10 @@ const data = {
   },
   nl: {
     appTitle: "Eenvoudige Hex-viewer",
+    description:
+      "Bekijk bestanden in hexadecimale notatie en ASCII in je browser zonder ze te uploaden. Zoek op bytes, tekst of offset en kopieer of download de hexdump.",
+    keywords:
+      "hex-viewer, binaire bestanden, hexdump, ASCII, hexadecimaal zoeken",
     uploadPrompt: "Of sleep een bestand hierheen",
     file: "Bestand",
     size: "Grootte",
@@ -540,6 +628,10 @@ const data = {
   },
   uk: {
     appTitle: "Простий HEX-переглядач",
+    description:
+      "Переглядайте файли у форматах HEX і ASCII в браузері без надсилання на сервер. Шукайте байти, текст або зміщення, копіюйте чи завантажуйте шістнадцятковий дамп.",
+    keywords:
+      "переглядач HEX, двійкові файли, шістнадцятковий дамп, ASCII, пошук байтів",
     uploadPrompt: "Або перетягніть файл сюди",
     file: "Файл",
     size: "Розмір",

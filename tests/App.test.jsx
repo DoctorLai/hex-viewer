@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, test, it, expect, vi, beforeEach, afterEach } from "vitest";
+import template from "../index.html?raw";
 import App from "../src/App";
 import { formatHexDump, parseHexData } from "../src/functions";
 
@@ -19,6 +20,11 @@ async function uploadFile(file = makeFile()) {
 
 beforeEach(() => {
   localStorage.clear();
+  history.replaceState(null, "", "/hex-viewer/");
+  document.head.innerHTML = new DOMParser().parseFromString(
+    template,
+    "text/html",
+  ).head.innerHTML;
 });
 
 test("renders Hex Viewer UI", () => {
@@ -29,7 +35,7 @@ test("renders Hex Viewer UI", () => {
 
 test("renders the date-based version in the footer", () => {
   render(<App />);
-  expect(screen.getByText("Version: 2026-12-18")).toBeInTheDocument();
+  expect(screen.getByText("Version: 2026-12-21")).toBeInTheDocument();
 });
 
 describe("file loading", () => {
@@ -75,6 +81,35 @@ describe("language selection", () => {
     expect(screen.getByText(/Visor Hexadecimal Simple/)).toBeInTheDocument();
     expect(localStorage.getItem("language")).toBe("es");
     expect(document.documentElement.lang).toBe("es");
+  });
+
+  it("updates the URL and metadata without clearing an open file or search", async () => {
+    history.replaceState(null, "", "/hex-viewer/?ref=demo#viewer");
+    render(<App />);
+    await uploadFile();
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "Hello" },
+    });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh" } });
+
+    expect(location.href).toBe(
+      `${location.origin}/hex-viewer/zh/?ref=demo#viewer`,
+    );
+    expect(document.title).toBe("简易十六进制查看器");
+    expect(
+      document.querySelector('meta[name="description"]').content,
+    ).toContain("本地文件");
+    expect(document.querySelector('meta[name="keywords"]').content).toContain(
+      "十六进制查看器",
+    );
+    expect(document.querySelector('link[rel="canonical"]').href).toBe(
+      "https://doctorlai.github.io/hex-viewer/zh/",
+    );
+    expect(screen.getByRole("searchbox")).toHaveValue("Hello");
+    expect(screen.getByText("48 65 6c 6c 6f")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
+    expect(location.pathname).toBe("/hex-viewer/");
   });
 });
 

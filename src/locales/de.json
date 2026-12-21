@@ -1,5 +1,7 @@
 {
   "appTitle": "Einfacher Hex-Betrachter",
+  "description": "Dateien ohne Upload im Browser als Hexadezimalwerte und ASCII anzeigen. Nach Bytes, Text oder Offset suchen und den Hexdump kopieren oder herunterladen.",
+  "keywords": "Hex-Betrachter, Binärdateien, Hexdump, ASCII, Hex-Suche",
   "uploadPrompt": "Oder Datei hierher ziehen",
   "file": "Datei",
   "size": "Größe",

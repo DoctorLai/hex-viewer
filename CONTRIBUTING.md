@@ -75,7 +75,9 @@ participating, you are expected to uphold it.
 The app ships with 26 UI languages. Translation strings are generated from a
 single source of truth in [scripts/generate-locales.mjs](./scripts/generate-locales.mjs):
 
-1. Add or edit the strings for a language in `scripts/generate-locales.mjs`.
+1. Add or edit the strings for a language in `scripts/generate-locales.mjs`,
+   including the page `description` and `keywords`. Keep the English fallback
+   in [index.html](./index.html) in sync.
 2. If you are adding a **new** language, also add its native name to the
    `LANGUAGES` list in [src/i18n.js](./src/i18n.js) (and mark it in
    `RTL_LANGUAGES` if it is right-to-left).

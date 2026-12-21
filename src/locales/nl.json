@@ -1,5 +1,7 @@
 {
   "appTitle": "Eenvoudige Hex-viewer",
+  "description": "Bekijk bestanden in hexadecimale notatie en ASCII in je browser zonder ze te uploaden. Zoek op bytes, tekst of offset en kopieer of download de hexdump.",
+  "keywords": "hex-viewer, binaire bestanden, hexdump, ASCII, hexadecimaal zoeken",
   "uploadPrompt": "Of sleep een bestand hierheen",
   "file": "Bestand",
   "size": "Grootte",

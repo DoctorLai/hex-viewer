@@ -1,5 +1,7 @@
 {
   "appTitle": "Visualizzatore Esadecimale Semplice",
+  "description": "Visualizza i file in esadecimale e ASCII nel browser senza caricarli sul server. Cerca byte, testo o offset e copia o scarica il dump esadecimale.",
+  "keywords": "visualizzatore esadecimale, file binari, dump esadecimale, ASCII, ricerca esadecimale",
   "uploadPrompt": "Oppure trascina e rilascia un file qui",
   "file": "File",
   "size": "Dimensione",

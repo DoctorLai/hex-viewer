@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, runnerImport } from "vite";
 import react from "@vitejs/plugin-react";
 import siteConfig from "./site.config.json" with { type: "json" };
 import { siteTags } from "./src/siteTags.js";
@@ -12,6 +12,27 @@ export default defineConfig(() => ({
       name: "site-tags",
       apply: "build",
       transformIndexHtml: () => siteTags(siteConfig),
+    },
+    {
+      name: "localized-pages",
+      enforce: "post",
+      async transformIndexHtml(html, { server, originalUrl }) {
+        if (!server) return;
+        const { renderPages } = await server.ssrLoadModule(
+          "/scripts/render-pages.mjs",
+        );
+        const pathname = new URL(originalUrl, "http://localhost").pathname;
+        return renderPages(html, pathname)[0].source;
+      },
+      async generateBundle(_, bundle) {
+        // Start from Vite's finished HTML so every page shares the same assets and site tags.
+        const { module } = await runnerImport("./scripts/render-pages.mjs");
+        const index = bundle["index.html"];
+        for (const page of module.renderPages(index.source)) {
+          if (page.fileName === "index.html") index.source = page.source;
+          else this.emitFile({ type: "asset", ...page });
+        }
+      },
     },
   ],
   build: {

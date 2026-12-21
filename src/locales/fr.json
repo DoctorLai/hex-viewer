@@ -1,5 +1,7 @@
 {
   "appTitle": "Visionneuse Hexadécimale Simple",
+  "description": "Affichez vos fichiers en hexadécimal et en ASCII dans le navigateur sans les envoyer. Recherchez des octets, du texte ou un décalage, puis copiez ou téléchargez le résultat.",
+  "keywords": "visionneuse hexadécimale, fichier binaire, vidage hexadécimal, ASCII, recherche hexadécimale",
   "uploadPrompt": "Ou glissez-déposez un fichier ici",
   "file": "Fichier",
   "size": "Taille",
