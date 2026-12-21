@@ -1,5 +1,7 @@
 {
   "appTitle": "Basit Hex Görüntüleyici",
+  "description": "Dosyaları yüklemeden tarayıcınızda onaltılık ve ASCII biçiminde görüntüleyin. Bayt, metin veya ofset arayın, ardından hex dökümünü kopyalayın veya indirin.",
+  "keywords": "hex görüntüleyici, ikili dosya, onaltılık döküm, ASCII, hex arama",
   "uploadPrompt": "Veya bir dosyayı buraya sürükleyip bırakın",
   "file": "Dosya",
   "size": "Boyut",

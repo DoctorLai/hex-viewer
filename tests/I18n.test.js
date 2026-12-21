@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import template from "../index.html?raw";
+import { renderPages } from "../scripts/render-pages.mjs";
 import {
   LANGUAGES,
   DEFAULT_LANGUAGE,
@@ -8,6 +10,7 @@ import {
   getStoredLanguage,
   getInitialLanguage,
   translate,
+  translations,
 } from "../src/i18n";
 
 describe("i18n metadata", () => {
@@ -81,6 +84,7 @@ describe("language detection and storage", () => {
   });
 
   afterEach(() => {
+    history.replaceState(null, "", "/");
     if (originalLanguage) {
       Object.defineProperty(navigator, "language", originalLanguage);
     }
@@ -124,4 +128,42 @@ describe("language detection and storage", () => {
     localStorage.setItem("language", "ja");
     expect(getInitialLanguage()).toBe("ja");
   });
+
+  it("prefers an explicit locale URL over storage and ignores unknown paths", () => {
+    localStorage.setItem("language", "ja");
+    history.replaceState(null, "", "/hex-viewer/zh-tw/index.html");
+    expect(getInitialLanguage()).toBe("zh-tw");
+    history.replaceState(null, "", "/hex-viewer/unknown/");
+    expect(getInitialLanguage()).toBe("ja");
+  });
+});
+
+it("renders translated content and self-canonical metadata before JavaScript runs", () => {
+  const pages = renderPages(template);
+  const base = "https://doctorlai.github.io/hex-viewer/";
+  expect(pages).toHaveLength(LANGUAGES.length);
+  for (const { code } of LANGUAGES) {
+    const directory = code === "en" ? "" : `${code}/`;
+    const page = pages.find((p) => p.fileName === `${directory}index.html`);
+    const doc = new DOMParser().parseFromString(page.source, "text/html");
+    const strings = translations[code];
+    expect(doc.documentElement.lang).toBe(code);
+    expect(doc.documentElement.dir).toBe(getDirection(code));
+    expect(doc.title).toBe(strings.appTitle);
+    expect(doc.querySelector("h1").textContent).toContain(strings.appTitle);
+    expect(doc.body.textContent).toContain(strings.uploadPrompt);
+    expect(doc.querySelector("select").value).toBe(code);
+    for (const name of ["description", "keywords"]) {
+      expect(doc.querySelector(`meta[name="${name}"]`).content).toBe(
+        strings[name],
+      );
+    }
+    expect(doc.querySelector('link[rel="canonical"]').href).toBe(
+      base + directory,
+    );
+    expect(doc.querySelector('link[hreflang="x-default"]').href).toBe(base);
+    expect(doc.querySelectorAll('link[rel="alternate"]')).toHaveLength(
+      LANGUAGES.length + 1,
+    );
+  }
 });

@@ -1,5 +1,7 @@
 {
   "appTitle": "Kionyeshi Hex Rahisi",
+  "description": "Tazama faili katika muundo wa heksadesimali na ASCII kwenye kivinjari bila kuzipakia. Tafuta baiti, maandishi au nafasi, kisha nakili au pakua matokeo.",
+  "keywords": "kionyeshi cha heksadesimali, faili za jozi, hex dump, ASCII, utafutaji wa heksadesimali",
   "uploadPrompt": "Au buruta na uangushe faili hapa",
   "file": "Faili",
   "size": "Ukubwa",

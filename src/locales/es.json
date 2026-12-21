@@ -1,5 +1,7 @@
 {
   "appTitle": "Visor Hexadecimal Simple",
+  "description": "Visualiza archivos en hexadecimal y ASCII en el navegador sin subirlos. Busca por bytes, texto o desplazamiento y copia o descarga el volcado hexadecimal.",
+  "keywords": "visor hexadecimal, archivos binarios, volcado hexadecimal, ASCII, búsqueda hexadecimal",
   "uploadPrompt": "O arrastra y suelta un archivo aquí",
   "file": "Archivo",
   "size": "Tamaño",

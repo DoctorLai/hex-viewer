@@ -1,5 +1,7 @@
 {
   "appTitle": "Prosta Przeglądarka Hex",
+  "description": "Przeglądaj pliki w formacie szesnastkowym i ASCII bez wysyłania ich na serwer. Szukaj bajtów, tekstu lub przesunięcia, a następnie skopiuj lub pobierz zrzut.",
+  "keywords": "przeglądarka hex, pliki binarne, zrzut szesnastkowy, ASCII, wyszukiwanie bajtów",
   "uploadPrompt": "Lub przeciągnij i upuść plik tutaj",
   "file": "Plik",
   "size": "Rozmiar",

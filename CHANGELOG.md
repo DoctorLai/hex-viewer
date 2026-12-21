@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 This project does not maintain numbered releases. Changelog entries are grouped
 by date instead.
 
+## 2026-12-21
+
+### Added
+
+- Static HTML for all 26 languages, with localized titles, descriptions,
+  keywords, canonical URLs and links to the other languages.
+- Language-specific URLs that can be shared or reloaded. Switching languages
+  keeps the current file and search in place.
+
+### Fixed
+
+- Removed the broken Ask DeepWiki badge from the README. The documentation
+  section still links to DeepWiki.
+
 ## 2026-12-18
 
 ### Added

@@ -1,5 +1,7 @@
 {
   "appTitle": "Penampil Hex Sederhana",
+  "description": "Lihat berkas dalam format heksadesimal dan ASCII di peramban tanpa mengunggahnya. Cari berdasarkan byte, teks, atau offset, lalu salin atau unduh hasilnya.",
+  "keywords": "penampil heksadesimal, berkas biner, hex dump, ASCII, pencarian heksadesimal",
   "uploadPrompt": "Atau seret & lepas file di sini",
   "file": "Berkas",
   "size": "Ukuran",

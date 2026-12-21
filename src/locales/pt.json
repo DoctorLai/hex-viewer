@@ -1,5 +1,7 @@
 {
   "appTitle": "Visualizador Hexadecimal Simples",
+  "description": "Veja arquivos em hexadecimal e ASCII no navegador sem precisar enviá-los. Pesquise por bytes, texto ou deslocamento e copie ou baixe o despejo hexadecimal.",
+  "keywords": "visualizador hexadecimal, arquivo binário, despejo hexadecimal, ASCII, busca hexadecimal",
   "uploadPrompt": "Ou arraste e solte um arquivo aqui",
   "file": "Arquivo",
   "size": "Tamanho",
