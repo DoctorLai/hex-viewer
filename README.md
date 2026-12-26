@@ -68,7 +68,7 @@ cd hex-viewer
 npm install
 ```
 
-3. Start the development server:
+3. Start the development server and open [http://localhost:5173/hex-viewer/](http://localhost:5173/hex-viewer/) in your browser:
 
 ```bash
 npm run dev
@@ -95,8 +95,6 @@ npm run format:fix  # Automatically fix formatting
 ```bash
 npm run check
 ```
-
-7. Open [http://localhost:5173/hex-viewer/](http://localhost:5173/hex-viewer/) in your browser.
 
 ## Available Scripts
 

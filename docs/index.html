@@ -84,8 +84,8 @@
 
       <h2>Read the rows</h2>
       <p>
-        Each row shows 16 bytes. This layout is called a hex dump. These are the
-        first two rows of a PNG image:
+        Each row shows up to 16 bytes. This layout is called a hex dump. These
+        are the first two rows of a PNG image:
       </p>
       <pre><code>Offset    Hex                                              ASCII
 00000000  89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52  .PNG........IHDR
@@ -196,7 +196,7 @@
           <tr>
             <td><code>1f 8b</code></td>
             <td><code>..</code></td>
-            <td>gzip archive</td>
+            <td>gzip compressed file</td>
           </tr>
           <tr>
             <td><code>7f 45 4c 46</code></td>
