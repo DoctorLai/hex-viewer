@@ -106,6 +106,16 @@ describe("language detection and storage", () => {
     expect(detectLanguage()).toBe("zh-tw");
   });
 
+  it.each([
+    ["zh-HK", "zh-tw"],
+    ["zh-MO", "zh-tw"],
+    ["zh-Hant-TW", "zh-tw"],
+    ["zh-Hans-HK", "zh"],
+  ])("detects the Chinese script used by %s", (value, expected) => {
+    Object.defineProperty(navigator, "language", { value, configurable: true });
+    expect(detectLanguage()).toBe(expected);
+  });
+
   it("falls back to English for unsupported browser languages", () => {
     Object.defineProperty(navigator, "language", {
       value: "xx-XX",
@@ -152,6 +162,12 @@ it("renders translated content and self-canonical metadata before JavaScript run
     expect(doc.title).toBe(strings.appTitle);
     expect(doc.querySelector("h1").textContent).toContain(strings.appTitle);
     expect(doc.body.textContent).toContain(strings.uploadPrompt);
+    expect(doc.querySelector('a[href="/hex-viewer/docs/"]').textContent).toBe(
+      strings.tutorial,
+    );
+    expect(doc.querySelector('a[href$="/PRIVACY.md"]').textContent).toBe(
+      strings.privacyPolicy,
+    );
     expect(doc.querySelector("select").value).toBe(code);
     for (const name of ["description", "keywords"]) {
       expect(doc.querySelector(`meta[name="${name}"]`).content).toBe(

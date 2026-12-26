@@ -1,4 +1,10 @@
+body {
+  margin: 0;
+}
+/* Fill the window, so that a file can be dropped anywhere in it. */
 .app {
+  box-sizing: border-box;
+  min-height: 100vh;
   font-family: monospace;
   padding: 20px;
   background: #f9f9f9;
@@ -99,6 +105,7 @@ button:hover {
   margin: 16px 0;
 }
 .actions .search {
+  unicode-bidi: plaintext; /* Shows "48 65" in order in right-to-left languages */
   flex: 1 1 200px;
   min-width: 160px;
   padding: 8px 10px;

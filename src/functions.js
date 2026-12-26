@@ -1,5 +1,23 @@
 // functions.js
 
+// localStorage throws when the browser blocks site data or storage is full. The
+// app works without saved preferences, so carry on instead of crashing.
+export function loadPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+}
+
 export function parseHexData(arrayBuffer) {
   const buffer = new Uint8Array(arrayBuffer);
   const rows = [];

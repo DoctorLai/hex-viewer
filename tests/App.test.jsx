@@ -3,6 +3,7 @@ import { describe, test, it, expect, vi, beforeEach, afterEach } from "vitest";
 import template from "../index.html?raw";
 import App from "../src/App";
 import { formatHexDump, parseHexData } from "../src/functions";
+import { getInitialLanguage } from "../src/i18n";
 
 // "Hello" -> 48 65 6c 6c 6f
 const HELLO_BYTES = new Uint8Array([72, 101, 108, 108, 111]);
@@ -35,7 +36,7 @@ test("renders Hex Viewer UI", () => {
 
 test("renders the date-based version in the footer", () => {
   render(<App />);
-  expect(screen.getByText("Version: 2026-12-21")).toBeInTheDocument();
+  expect(screen.getByText("Version: 2026-12-26")).toBeInTheDocument();
 });
 
 describe("file loading", () => {
@@ -110,6 +111,35 @@ describe("language selection", () => {
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
     expect(location.pathname).toBe("/hex-viewer/");
+  });
+
+  it("keeps bytes and file names in order in right-to-left languages", async () => {
+    const { container } = render(<App />);
+    await uploadFile();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "ar" } });
+
+    expect(container.querySelector(".app").dir).toBe("rtl");
+    expect(screen.getByRole("table").closest("[dir]").dir).toBe("ltr");
+    expect(screen.getByText("hello.bin").tagName).toBe("BDI");
+  });
+});
+
+describe("blocked browser storage", () => {
+  beforeEach(() => {
+    for (const method of ["getItem", "setItem"]) {
+      vi.spyOn(Storage.prototype, method).mockImplementation(() => {
+        throw new DOMException("Access is denied", "SecurityError");
+      });
+    }
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("still opens files", async () => {
+    render(<App initialLanguage={getInitialLanguage()} />);
+    await uploadFile();
   });
 });
 
@@ -204,5 +234,34 @@ describe("clear", () => {
 
     expect(screen.queryByText(/hello\.bin/)).not.toBeInTheDocument();
     expect(screen.queryByText("48 65 6c 6c 6f")).not.toBeInTheDocument();
+  });
+});
+
+describe("opening the same file again", () => {
+  // Chrome does not report a change while the input still holds that file.
+  it.each([
+    ["choosing a file", (input) => fireEvent.click(input)],
+    [
+      "dropping a file",
+      (input) =>
+        fireEvent.drop(input, { dataTransfer: { files: [makeFile()] } }),
+    ],
+    [
+      "clearing",
+      () => fireEvent.click(screen.getByRole("button", { name: /Clear/ })),
+    ],
+  ])("resets the file input when %s", async (_, action) => {
+    render(<App />);
+    await uploadFile();
+    const input = screen.getByLabelText("File");
+    // jsdom does not set this for the simulated upload.
+    Object.defineProperty(input, "value", {
+      value: "C:\\fakepath\\hello.bin",
+      writable: true,
+    });
+
+    action(input);
+
+    expect(input.value).toBe("");
   });
 });

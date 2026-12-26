@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 This project does not maintain numbered releases. Changelog entries are grouped
 by date instead.
 
+## 2026-12-26
+
+### Added
+
+- A [tutorial](https://doctorlai.github.io/hex-viewer/docs/) on reading a hex
+  dump, linked from the footer, and a `sitemap.xml` that lists every page.
+- A privacy policy link in the footer, and instructions in `PRIVACY.md` for
+  opting out of personalized ads.
+
+### Changed
+
+- The README folds its activity and language badges.
+
+### Fixed
+
+- Bytes are now shown in the right order when the interface is in Arabic or
+  Urdu. `48 65 6c 6c 6f` was displayed as `6c 6c 6f 65 48`. File names that
+  start with a digit were affected too.
+- The app now works when the browser blocks cookies. Before, opening a file did
+  nothing.
+- Opening the same file again now reloads it. Before, nothing happened, even
+  after **Clear** or if the file had changed.
+- A file can be dropped anywhere in the window. Dropping one below the footer
+  used to open it in the browser instead. Dark mode now fills the window too.
+- Browsers set to Chinese for Hong Kong or Macau, or to `zh-Hant`, now get
+  Traditional Chinese instead of Simplified.
+
 ## 2026-12-21
 
 ### Added

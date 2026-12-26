@@ -5,6 +5,7 @@
 // used as a fallback for any missing key or unsupported language.
 
 import { homepage } from "../package.json";
+import { loadPreference } from "./functions";
 
 // Eagerly import every locale JSON file so the bundler can tree-shake and
 // inline them. `import.meta.glob` is provided by Vite (and Vitest).
@@ -22,7 +23,7 @@ for (const path in modules) {
 }
 
 export const DEFAULT_LANGUAGE = "en";
-const siteUrl = new URL(`${homepage}/`);
+export const siteUrl = new URL(`${homepage}/`);
 
 // Ordered list of supported languages with their native display names. Only
 // languages that have a matching locale file are exposed.
@@ -74,6 +75,8 @@ export function detectLanguage() {
     if (!candidate) continue;
     const normalized = candidate.toLowerCase();
     if (translations[normalized]) return normalized;
+    // These also mean Traditional Chinese, but share only "zh" with "zh-tw".
+    if (/^zh-(hant|hk|mo)\b/.test(normalized)) return "zh-tw";
     const short = normalized.split("-")[0];
     if (translations[short]) return short;
   }
@@ -81,10 +84,7 @@ export function detectLanguage() {
 }
 
 export function getStoredLanguage() {
-  const saved =
-    typeof localStorage !== "undefined"
-      ? localStorage.getItem("language")
-      : null;
+  const saved = loadPreference("language");
   return isSupported(saved) ? saved : null;
 }
 

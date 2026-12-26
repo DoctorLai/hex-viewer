@@ -7,6 +7,10 @@
 [![Node.js](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15.0%20%7C%7C%20%3E%3D26.0.0-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?logo=prettier&logoColor=white)](https://prettier.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fhex-viewer%2Fbadges%2F.github%2Fbadges%2Fjavascript.json)](https://github.com/DoctorLai/hex-viewer/search?l=javascript)
 [![Top Language](https://img.shields.io/github/languages/top/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer)
 [![Repo Size](https://img.shields.io/github/repo-size/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer)
@@ -18,9 +22,11 @@
 [![Forks](https://img.shields.io/github/forks/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/watchers)
 
+</details>
+
 Open a file or drop it into Hex Viewer to see its contents in **hexadecimal and ASCII**. The viewer reads files locally in your browser and supports **26 languages** and **dark mode**.
 
-<img width="1028" height="786" alt="image" src="https://github.com/user-attachments/assets/3cacd4ea-1236-4112-8115-eca506717d34" />
+<img width="1028" height="786" alt="Hex Viewer showing the bytes of hello.txt in hexadecimal and ASCII" src="https://github.com/user-attachments/assets/3cacd4ea-1236-4112-8115-eca506717d34" />
 
 ## Features
 
@@ -39,8 +45,9 @@ Open a file or drop it into Hex Viewer to see its contents in **hexadecimal and 
 The live demo is deployed here:
 
 - [GitHub Pages: Hex Viewer](https://doctorlai.github.io/hex-viewer/)
+- [Tutorial: How to Read a Hex Dump](https://doctorlai.github.io/hex-viewer/docs/)
 
-The [Deploy workflow](./.github/workflows/deploy-pages.yaml) publishes it
+The [Deploy workflow](./.github/workflows/deploy-pages.yaml) publishes both
 automatically after CI passes on `main`. To redeploy by hand, run that workflow
 from the Actions tab.
 
@@ -61,7 +68,7 @@ cd hex-viewer
 npm install
 ```
 
-3. Start the development server:
+3. Start the development server and open [http://localhost:5173/hex-viewer/](http://localhost:5173/hex-viewer/) in your browser:
 
 ```bash
 npm run dev
@@ -88,8 +95,6 @@ npm run format:fix  # Automatically fix formatting
 ```bash
 npm run check
 ```
-
-7. Open [http://localhost:5173/hex-viewer/](http://localhost:5173/hex-viewer/) in your browser.
 
 ## Available Scripts
 
@@ -123,7 +128,9 @@ npm run check
 `npm run build` writes English HTML to `dist/index.html` and a page for each
 other language, such as `dist/zh/index.html` for [Simplified Chinese](https://doctorlai.github.io/hex-viewer/zh/).
 View Page Source shows the translated interface, title, description, keywords,
-canonical URL and `hreflang` links before JavaScript runs.
+canonical URL and `hreflang` links before JavaScript runs. The build also
+includes the tutorial from [`docs/index.html`](./docs/index.html) and a
+`sitemap.xml` that lists every page.
 
 A language-specific URL takes precedence over the saved preference. At the
 site root, the app uses the saved language or detects the browser language.
@@ -156,7 +163,8 @@ Production builds add two Google scripts to the `<head>` of each page: the
 Set a switch to `false` to remove that script; the two are independent. The
 build fails if a switch is not `true` or `false`, or if AdSense is enabled
 without a valid client ID. Changes take effect on the next deployment. See
-[PRIVACY.md](./PRIVACY.md) for what these services may collect.
+[PRIVACY.md](./PRIVACY.md) for what these services may collect and how to opt
+out of personalized ads.
 
 ## Contributing
 

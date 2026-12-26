@@ -2,11 +2,12 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./App.css";
+import { loadPreference } from "./functions";
 import { getInitialLanguage } from "./i18n";
 
 const root = document.getElementById("root");
 const language = getInitialLanguage();
-const darkMode = localStorage.getItem("darkMode") === "true";
+const darkMode = loadPreference("darkMode") === "true";
 const app = (
   <React.StrictMode>
     <App initialLanguage={language} initialDarkMode={darkMode} />

@@ -1,9 +1,10 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
   parseHexData,
   formatFileSize,
   formatHexDump,
   filterRows,
+  savePreference,
 } from "./functions";
 import {
   DEFAULT_LANGUAGE,
@@ -11,6 +12,7 @@ import {
   getDirection,
   languageUrl,
   setPageLanguage,
+  siteUrl,
   translate,
 } from "./i18n";
 
@@ -18,22 +20,23 @@ export default function App({
   initialLanguage = DEFAULT_LANGUAGE,
   initialDarkMode = false,
 }) {
-  const appDate = "2026-12-21";
+  const appDate = "2026-12-26";
   const [darkMode, setDarkMode] = useState(initialDarkMode);
   const [lang, setLang] = useState(initialLanguage);
   const [hexData, setHexData] = useState([]);
   const [fileInfo, setFileInfo] = useState(null);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const fileInput = useRef(null);
 
   const t = (key) => translate(lang, key);
 
   useEffect(() => {
-    localStorage.setItem("darkMode", darkMode);
+    savePreference("darkMode", darkMode);
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem("language", lang);
+    savePreference("language", lang);
     setPageLanguage(document, lang);
     const { pathname } = languageUrl(lang);
     if (location.pathname !== pathname) {
@@ -66,10 +69,17 @@ export default function App({
     reader.readAsArrayBuffer(file);
   };
 
+  // Chrome ignores choosing the file that the input already holds, even if the
+  // file has changed since.
+  const resetFileInput = () => {
+    fileInput.current.value = "";
+  };
+
   const handleDrop = (e) => {
     e.preventDefault();
     if (e.dataTransfer.files.length > 0) {
       handleFile(e.dataTransfer.files[0]);
+      resetFileInput();
     }
   };
 
@@ -107,6 +117,7 @@ export default function App({
     setHexData([]);
     setFileInfo(null);
     setQuery("");
+    resetFileInput();
   };
 
   const hasData = hexData.length > 0;
@@ -144,14 +155,20 @@ export default function App({
 
       <h1>📂 {t("appTitle")}</h1>
 
-      <input type="file" aria-label={t("file")} onChange={handleUpload} />
+      <input
+        ref={fileInput}
+        type="file"
+        aria-label={t("file")}
+        onClick={resetFileInput}
+        onChange={handleUpload}
+      />
 
       <div>{t("uploadPrompt")}</div>
 
       {fileInfo && (
         <div className="file-info">
           <p>
-            <strong>{t("file")}:</strong> {fileInfo.name} <br />
+            <strong>{t("file")}:</strong> <bdi>{fileInfo.name}</bdi> <br />
             <strong>{t("size")}:</strong> {fileInfo.size} <br />
             <strong>{t("size")} (B):</strong> {fileInfo.sizeInBytes} <br />
             <strong>{t("size")} (KB):</strong>{" "}
@@ -185,10 +202,13 @@ export default function App({
         </div>
       )}
 
+      {/* Right-to-left text order would rearrange the bytes in each row. */}
       {hasData && (
-        <div className="hex-viewer">
+        <div className="hex-viewer" dir="ltr">
           {filteredData.length === 0 ? (
-            <p className="no-matches">{t("noMatches")}</p>
+            <p className="no-matches" dir="auto">
+              {t("noMatches")}
+            </p>
           ) : (
             <table>
               <thead>
@@ -220,6 +240,7 @@ export default function App({
               href="https://github.com/doctorlai"
               target="_blank"
               rel="noopener noreferrer"
+              dir="ltr"
             >
               @justyy
             </a>
@@ -240,6 +261,22 @@ export default function App({
               rel="noopener noreferrer"
             >
               {t("buyCoffee")}
+            </a>
+            <br />
+            <a
+              href={`${siteUrl.pathname}docs/`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("tutorial")}
+            </a>{" "}
+            |{" "}
+            <a
+              href="https://github.com/DoctorLai/hex-viewer/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("privacyPolicy")}
             </a>
             <br />
             <small className="app-version">Version: {appDate}</small>
