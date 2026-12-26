@@ -99,6 +99,7 @@ button:hover {
   margin: 16px 0;
 }
 .actions .search {
+  unicode-bidi: plaintext; /* Shows "48 65" in order in right-to-left languages */
   flex: 1 1 200px;
   min-width: 160px;
   padding: 8px 10px;

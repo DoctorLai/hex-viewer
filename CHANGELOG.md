@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 This project does not maintain numbered releases. Changelog entries are grouped
 by date instead.
 
+## 2026-12-26
+
+### Fixed
+
+- Bytes are now shown in the right order when the interface is in Arabic or
+  Urdu. `48 65 6c 6c 6f` was displayed as `6c 6c 6f 65 48`.
+
 ## 2026-12-21
 
 ### Added

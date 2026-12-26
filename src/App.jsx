@@ -18,7 +18,7 @@ export default function App({
   initialLanguage = DEFAULT_LANGUAGE,
   initialDarkMode = false,
 }) {
-  const appDate = "2026-12-21";
+  const appDate = "2026-12-26";
   const [darkMode, setDarkMode] = useState(initialDarkMode);
   const [lang, setLang] = useState(initialLanguage);
   const [hexData, setHexData] = useState([]);
@@ -185,10 +185,13 @@ export default function App({
         </div>
       )}
 
+      {/* Right-to-left text order would rearrange the bytes in each row. */}
       {hasData && (
-        <div className="hex-viewer">
+        <div className="hex-viewer" dir="ltr">
           {filteredData.length === 0 ? (
-            <p className="no-matches">{t("noMatches")}</p>
+            <p className="no-matches" dir="auto">
+              {t("noMatches")}
+            </p>
           ) : (
             <table>
               <thead>

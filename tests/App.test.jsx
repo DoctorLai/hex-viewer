@@ -35,7 +35,7 @@ test("renders Hex Viewer UI", () => {
 
 test("renders the date-based version in the footer", () => {
   render(<App />);
-  expect(screen.getByText("Version: 2026-12-21")).toBeInTheDocument();
+  expect(screen.getByText("Version: 2026-12-26")).toBeInTheDocument();
 });
 
 describe("file loading", () => {
@@ -110,6 +110,15 @@ describe("language selection", () => {
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
     expect(location.pathname).toBe("/hex-viewer/");
+  });
+
+  it("shows bytes from left to right in right-to-left languages", async () => {
+    const { container } = render(<App />);
+    await uploadFile();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "ar" } });
+
+    expect(container.querySelector(".app").dir).toBe("rtl");
+    expect(screen.getByRole("table").closest("[dir]").dir).toBe("ltr");
   });
 });
 
