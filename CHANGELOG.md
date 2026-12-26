@@ -14,6 +14,10 @@ by date instead.
 - A privacy policy link in the footer, and instructions in `PRIVACY.md` for
   opting out of personalized ads.
 
+### Changed
+
+- The README folds its activity and language badges.
+
 ### Fixed
 
 - Bytes are now shown in the right order when the interface is in Arabic or

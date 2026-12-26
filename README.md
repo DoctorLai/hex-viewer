@@ -7,6 +7,10 @@
 [![Node.js](https://img.shields.io/badge/node-%5E22.22.2%20%7C%7C%20%5E24.15.0%20%7C%7C%20%3E%3D26.0.0-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?logo=prettier&logoColor=white)](https://prettier.io)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
+
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fhex-viewer%2Fbadges%2F.github%2Fbadges%2Fjavascript.json)](https://github.com/DoctorLai/hex-viewer/search?l=javascript)
 [![Top Language](https://img.shields.io/github/languages/top/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer)
 [![Repo Size](https://img.shields.io/github/repo-size/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer)
@@ -18,9 +22,11 @@
 [![Forks](https://img.shields.io/github/forks/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/hex-viewer)](https://github.com/DoctorLai/hex-viewer/watchers)
 
+</details>
+
 Open a file or drop it into Hex Viewer to see its contents in **hexadecimal and ASCII**. The viewer reads files locally in your browser and supports **26 languages** and **dark mode**.
 
-<img width="1028" height="786" alt="image" src="https://github.com/user-attachments/assets/3cacd4ea-1236-4112-8115-eca506717d34" />
+<img width="1028" height="786" alt="Hex Viewer showing the bytes of hello.txt in hexadecimal and ASCII" src="https://github.com/user-attachments/assets/3cacd4ea-1236-4112-8115-eca506717d34" />
 
 ## Features
 
