@@ -16,6 +16,8 @@ by date instead.
 - The same file can be opened again after **Clear**.
 - A file can be dropped anywhere in the window. Dropping one below the footer
   used to open it in the browser instead. Dark mode now fills the window too.
+- Browsers set to Chinese for Hong Kong or Macau, or to `zh-Hant`, now get
+  Traditional Chinese instead of Simplified.
 
 ## 2026-12-21
 

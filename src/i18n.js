@@ -75,6 +75,8 @@ export function detectLanguage() {
     if (!candidate) continue;
     const normalized = candidate.toLowerCase();
     if (translations[normalized]) return normalized;
+    // These also mean Traditional Chinese, but share only "zh" with "zh-tw".
+    if (/^zh-(hant|hk|mo)\b/.test(normalized)) return "zh-tw";
     const short = normalized.split("-")[0];
     if (translations[short]) return short;
   }

@@ -106,6 +106,16 @@ describe("language detection and storage", () => {
     expect(detectLanguage()).toBe("zh-tw");
   });
 
+  it.each([
+    ["zh-HK", "zh-tw"],
+    ["zh-MO", "zh-tw"],
+    ["zh-Hant-TW", "zh-tw"],
+    ["zh-Hans-HK", "zh"],
+  ])("detects the Chinese script used by %s", (value, expected) => {
+    Object.defineProperty(navigator, "language", { value, configurable: true });
+    expect(detectLanguage()).toBe(expected);
+  });
+
   it("falls back to English for unsupported browser languages", () => {
     Object.defineProperty(navigator, "language", {
       value: "xx-XX",
