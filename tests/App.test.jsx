@@ -234,4 +234,19 @@ describe("clear", () => {
     expect(screen.queryByText(/hello\.bin/)).not.toBeInTheDocument();
     expect(screen.queryByText("48 65 6c 6c 6f")).not.toBeInTheDocument();
   });
+
+  it("resets the file input so that the same file can be opened again", async () => {
+    render(<App />);
+    await uploadFile();
+    const input = screen.getByLabelText("File");
+    // jsdom does not set this for the simulated upload.
+    Object.defineProperty(input, "value", {
+      value: "C:\\fakepath\\hello.bin",
+      writable: true,
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Clear/ }));
+
+    expect(input.value).toBe("");
+  });
 });

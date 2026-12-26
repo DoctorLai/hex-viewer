@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
   parseHexData,
   formatFileSize,
@@ -26,6 +26,7 @@ export default function App({
   const [fileInfo, setFileInfo] = useState(null);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const fileInput = useRef(null);
 
   const t = (key) => translate(lang, key);
 
@@ -108,6 +109,8 @@ export default function App({
     setHexData([]);
     setFileInfo(null);
     setQuery("");
+    // Browsers ignore choosing the same file again while the input still holds it.
+    fileInput.current.value = "";
   };
 
   const hasData = hexData.length > 0;
@@ -145,7 +148,12 @@ export default function App({
 
       <h1>📂 {t("appTitle")}</h1>
 
-      <input type="file" aria-label={t("file")} onChange={handleUpload} />
+      <input
+        ref={fileInput}
+        type="file"
+        aria-label={t("file")}
+        onChange={handleUpload}
+      />
 
       <div>{t("uploadPrompt")}</div>
 
