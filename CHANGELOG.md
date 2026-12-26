@@ -11,6 +11,8 @@ by date instead.
 
 - Bytes are now shown in the right order when the interface is in Arabic or
   Urdu. `48 65 6c 6c 6f` was displayed as `6c 6c 6f 65 48`.
+- The app now works when the browser blocks cookies. Before, opening a file did
+  nothing.
 
 ## 2026-12-21
 

@@ -3,6 +3,7 @@ import { describe, test, it, expect, vi, beforeEach, afterEach } from "vitest";
 import template from "../index.html?raw";
 import App from "../src/App";
 import { formatHexDump, parseHexData } from "../src/functions";
+import { getInitialLanguage } from "../src/i18n";
 
 // "Hello" -> 48 65 6c 6c 6f
 const HELLO_BYTES = new Uint8Array([72, 101, 108, 108, 111]);
@@ -119,6 +120,25 @@ describe("language selection", () => {
 
     expect(container.querySelector(".app").dir).toBe("rtl");
     expect(screen.getByRole("table").closest("[dir]").dir).toBe("ltr");
+  });
+});
+
+describe("blocked browser storage", () => {
+  beforeEach(() => {
+    for (const method of ["getItem", "setItem"]) {
+      vi.spyOn(Storage.prototype, method).mockImplementation(() => {
+        throw new DOMException("Access is denied", "SecurityError");
+      });
+    }
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("still opens files", async () => {
+    render(<App initialLanguage={getInitialLanguage()} />);
+    await uploadFile();
   });
 });
 

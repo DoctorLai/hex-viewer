@@ -4,6 +4,7 @@ import {
   formatFileSize,
   formatHexDump,
   filterRows,
+  savePreference,
 } from "./functions";
 import {
   DEFAULT_LANGUAGE,
@@ -29,11 +30,11 @@ export default function App({
   const t = (key) => translate(lang, key);
 
   useEffect(() => {
-    localStorage.setItem("darkMode", darkMode);
+    savePreference("darkMode", darkMode);
   }, [darkMode]);
 
   useEffect(() => {
-    localStorage.setItem("language", lang);
+    savePreference("language", lang);
     setPageLanguage(document, lang);
     const { pathname } = languageUrl(lang);
     if (location.pathname !== pathname) {

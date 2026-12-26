@@ -5,6 +5,7 @@
 // used as a fallback for any missing key or unsupported language.
 
 import { homepage } from "../package.json";
+import { loadPreference } from "./functions";
 
 // Eagerly import every locale JSON file so the bundler can tree-shake and
 // inline them. `import.meta.glob` is provided by Vite (and Vitest).
@@ -81,10 +82,7 @@ export function detectLanguage() {
 }
 
 export function getStoredLanguage() {
-  const saved =
-    typeof localStorage !== "undefined"
-      ? localStorage.getItem("language")
-      : null;
+  const saved = loadPreference("language");
   return isSupported(saved) ? saved : null;
 }
 
