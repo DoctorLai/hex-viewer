@@ -4,6 +4,8 @@ Thanks for using **Hex Viewer**! Here is how to get help.
 
 ## Documentation
 
+- [Tutorial](https://doctorlai.github.io/hex-viewer/docs/) — how to read and
+  search a hex dump, and identify a file by its first bytes.
 - [README](./README.md) — features, installation, and usage.
 - [CONTRIBUTING](./CONTRIBUTING.md) — development setup and scripts.
 - [AI-generated docs (DeepWiki)](https://deepwiki.com/DoctorLai/hex-viewer).

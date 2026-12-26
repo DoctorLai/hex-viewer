@@ -39,8 +39,9 @@ Open a file or drop it into Hex Viewer to see its contents in **hexadecimal and 
 The live demo is deployed here:
 
 - [GitHub Pages: Hex Viewer](https://doctorlai.github.io/hex-viewer/)
+- [Tutorial: How to Read a Hex Dump](https://doctorlai.github.io/hex-viewer/docs/)
 
-The [Deploy workflow](./.github/workflows/deploy-pages.yaml) publishes it
+The [Deploy workflow](./.github/workflows/deploy-pages.yaml) publishes both
 automatically after CI passes on `main`. To redeploy by hand, run that workflow
 from the Actions tab.
 
@@ -123,7 +124,9 @@ npm run check
 `npm run build` writes English HTML to `dist/index.html` and a page for each
 other language, such as `dist/zh/index.html` for [Simplified Chinese](https://doctorlai.github.io/hex-viewer/zh/).
 View Page Source shows the translated interface, title, description, keywords,
-canonical URL and `hreflang` links before JavaScript runs.
+canonical URL and `hreflang` links before JavaScript runs. The build also
+includes the tutorial from [`docs/index.html`](./docs/index.html) and a
+`sitemap.xml` that lists every page.
 
 A language-specific URL takes precedence over the saved preference. At the
 site root, the app uses the saved language or detects the browser language.
@@ -156,7 +159,8 @@ Production builds add two Google scripts to the `<head>` of each page: the
 Set a switch to `false` to remove that script; the two are independent. The
 build fails if a switch is not `true` or `false`, or if AdSense is enabled
 without a valid client ID. Changes take effect on the next deployment. See
-[PRIVACY.md](./PRIVACY.md) for what these services may collect.
+[PRIVACY.md](./PRIVACY.md) for what these services may collect and how to opt
+out of personalized ads.
 
 ## Contributing
 

@@ -7,6 +7,13 @@ by date instead.
 
 ## 2026-12-26
 
+### Added
+
+- A [tutorial](https://doctorlai.github.io/hex-viewer/docs/) on reading a hex
+  dump, linked from the footer, and a `sitemap.xml` that lists every page.
+- A privacy policy link in the footer, and instructions in `PRIVACY.md` for
+  opting out of personalized ads.
+
 ### Fixed
 
 - Bytes are now shown in the right order when the interface is in Arabic or

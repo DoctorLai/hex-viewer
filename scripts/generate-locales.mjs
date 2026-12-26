@@ -36,6 +36,8 @@ const data = {
     openSource: "Open Source at",
     foundUseful: "If you found this useful, consider",
     buyCoffee: "Buy me a coffee ☕",
+    tutorial: "Tutorial",
+    privacyPolicy: "Privacy Policy",
   },
   zh: {
     appTitle: "简易十六进制查看器",
@@ -60,6 +62,8 @@ const data = {
     openSource: "开源于",
     foundUseful: "如果觉得有用，请考虑",
     buyCoffee: "请我喝杯咖啡 ☕",
+    tutorial: "使用教程",
+    privacyPolicy: "隐私政策",
   },
   "zh-tw": {
     appTitle: "簡易十六進位檢視器",
@@ -84,6 +88,8 @@ const data = {
     openSource: "開源於",
     foundUseful: "如果覺得有用，歡迎考慮",
     buyCoffee: "請我喝杯咖啡 ☕",
+    tutorial: "使用教學",
+    privacyPolicy: "隱私權政策",
   },
   hi: {
     appTitle: "सरल हेक्स व्यूअर",
@@ -108,6 +114,8 @@ const data = {
     openSource: "ओपन सोर्स",
     foundUseful: "यदि यह उपयोगी लगा, तो विचार करें",
     buyCoffee: "मुझे एक कॉफ़ी खरीदें ☕",
+    tutorial: "ट्यूटोरियल",
+    privacyPolicy: "गोपनीयता नीति",
   },
   es: {
     appTitle: "Visor Hexadecimal Simple",
@@ -133,6 +141,8 @@ const data = {
     openSource: "Código abierto en",
     foundUseful: "Si te resultó útil, considera",
     buyCoffee: "Invítame un café ☕",
+    tutorial: "Tutorial",
+    privacyPolicy: "Política de privacidad",
   },
   fr: {
     appTitle: "Visionneuse Hexadécimale Simple",
@@ -158,6 +168,8 @@ const data = {
     openSource: "Open source sur",
     foundUseful: "Si cela vous a été utile, pensez à",
     buyCoffee: "Offrez-moi un café ☕",
+    tutorial: "Tutoriel",
+    privacyPolicy: "Politique de confidentialité",
   },
   ar: {
     appTitle: "عارض سداسي عشري بسيط",
@@ -183,6 +195,8 @@ const data = {
     openSource: "مفتوح المصدر على",
     foundUseful: "إذا وجدت هذا مفيدًا، ففكر في",
     buyCoffee: "اشترِ لي قهوة ☕",
+    tutorial: "دليل الاستخدام",
+    privacyPolicy: "سياسة الخصوصية",
   },
   bn: {
     appTitle: "সরল হেক্স ভিউয়ার",
@@ -207,6 +221,8 @@ const data = {
     openSource: "ওপেন সোর্স",
     foundUseful: "যদি এটি উপকারী মনে হয়, তবে বিবেচনা করুন",
     buyCoffee: "আমাকে একটি কফি কিনুন ☕",
+    tutorial: "টিউটোরিয়াল",
+    privacyPolicy: "গোপনীয়তা নীতি",
   },
   pt: {
     appTitle: "Visualizador Hexadecimal Simples",
@@ -232,6 +248,8 @@ const data = {
     openSource: "Código aberto em",
     foundUseful: "Se achou útil, considere",
     buyCoffee: "Pague-me um café ☕",
+    tutorial: "Tutorial",
+    privacyPolicy: "Política de privacidade",
   },
   ru: {
     appTitle: "Простой HEX-просмотрщик",
@@ -257,6 +275,8 @@ const data = {
     openSource: "Открытый код на",
     foundUseful: "Если это было полезно, поддержите",
     buyCoffee: "Купите мне кофе ☕",
+    tutorial: "Руководство",
+    privacyPolicy: "Политика конфиденциальности",
   },
   ur: {
     appTitle: "سادہ ہیکس ویور",
@@ -281,6 +301,8 @@ const data = {
     openSource: "اوپن سورس",
     foundUseful: "اگر یہ مفید لگے تو غور کریں",
     buyCoffee: "مجھے ایک کافی پلائیں ☕",
+    tutorial: "ٹیوٹوریل",
+    privacyPolicy: "رازداری کی پالیسی",
   },
   id: {
     appTitle: "Penampil Hex Sederhana",
@@ -306,6 +328,8 @@ const data = {
     openSource: "Sumber terbuka di",
     foundUseful: "Jika ini bermanfaat, pertimbangkan",
     buyCoffee: "Belikan saya kopi ☕",
+    tutorial: "Tutorial",
+    privacyPolicy: "Kebijakan Privasi",
   },
   de: {
     appTitle: "Einfacher Hex-Betrachter",
@@ -330,6 +354,8 @@ const data = {
     openSource: "Open Source auf",
     foundUseful: "Wenn dies nützlich war, erwäge",
     buyCoffee: "Spendiere mir einen Kaffee ☕",
+    tutorial: "Anleitung",
+    privacyPolicy: "Datenschutzerklärung",
   },
   ja: {
     appTitle: "シンプルな16進ビューア",
@@ -354,6 +380,8 @@ const data = {
     openSource: "オープンソース",
     foundUseful: "役に立ったら、ぜひ",
     buyCoffee: "コーヒーをおごる ☕",
+    tutorial: "使い方",
+    privacyPolicy: "プライバシーポリシー",
   },
   sw: {
     appTitle: "Kionyeshi Hex Rahisi",
@@ -379,6 +407,8 @@ const data = {
     openSource: "Chanzo huria kwenye",
     foundUseful: "Ikiwa hii ilikuwa na manufaa, fikiria",
     buyCoffee: "Ninunulie kahawa ☕",
+    tutorial: "Mafunzo",
+    privacyPolicy: "Sera ya Faragha",
   },
   mr: {
     appTitle: "सोपा हेक्स व्ह्यूअर",
@@ -403,6 +433,8 @@ const data = {
     openSource: "ओपन सोर्स",
     foundUseful: "जर हे उपयुक्त वाटले, तर विचार करा",
     buyCoffee: "मला एक कॉफी घ्या ☕",
+    tutorial: "ट्युटोरियल",
+    privacyPolicy: "गोपनीयता धोरण",
   },
   te: {
     appTitle: "సరళ హెక్స్ వ్యూయర్",
@@ -427,6 +459,8 @@ const data = {
     openSource: "ఓపెన్ సోర్స్",
     foundUseful: "ఇది ఉపయోగకరంగా ఉంటే, పరిగణించండి",
     buyCoffee: "నాకు కాఫీ కొనండి ☕",
+    tutorial: "ట్యుటోరియల్",
+    privacyPolicy: "గోప్యతా విధానం",
   },
   tr: {
     appTitle: "Basit Hex Görüntüleyici",
@@ -452,6 +486,8 @@ const data = {
     openSource: "Açık kaynak",
     foundUseful: "Faydalı bulduysanız, düşünün",
     buyCoffee: "Bana bir kahve ısmarla ☕",
+    tutorial: "Kullanım kılavuzu",
+    privacyPolicy: "Gizlilik Politikası",
   },
   ta: {
     appTitle: "எளிய ஹெக்ஸ் காட்சியாளர்",
@@ -476,6 +512,8 @@ const data = {
     openSource: "திறந்த மூலம்",
     foundUseful: "இது பயனுள்ளதாக இருந்தால், பரிசீலியுங்கள்",
     buyCoffee: "எனக்கு ஒரு காபி வாங்குங்கள் ☕",
+    tutorial: "பயிற்சி",
+    privacyPolicy: "தனியுரிமைக் கொள்கை",
   },
   ko: {
     appTitle: "간단한 헥스 뷰어",
@@ -500,6 +538,8 @@ const data = {
     openSource: "오픈 소스",
     foundUseful: "유용하셨다면, 고려해 주세요",
     buyCoffee: "커피 한 잔 사주기 ☕",
+    tutorial: "사용 방법",
+    privacyPolicy: "개인정보 처리방침",
   },
   vi: {
     appTitle: "Trình Xem Hex Đơn Giản",
@@ -525,6 +565,8 @@ const data = {
     openSource: "Mã nguồn mở tại",
     foundUseful: "Nếu thấy hữu ích, hãy cân nhắc",
     buyCoffee: "Mời tôi một ly cà phê ☕",
+    tutorial: "Hướng dẫn",
+    privacyPolicy: "Chính sách quyền riêng tư",
   },
   it: {
     appTitle: "Visualizzatore Esadecimale Semplice",
@@ -550,6 +592,8 @@ const data = {
     openSource: "Open source su",
     foundUseful: "Se lo trovi utile, considera",
     buyCoffee: "Offrimi un caffè ☕",
+    tutorial: "Tutorial",
+    privacyPolicy: "Informativa sulla privacy",
   },
   th: {
     appTitle: "โปรแกรมดูเลขฐานสิบหกอย่างง่าย",
@@ -575,6 +619,8 @@ const data = {
     openSource: "โอเพนซอร์สที่",
     foundUseful: "หากคุณพบว่ามีประโยชน์ โปรดพิจารณา",
     buyCoffee: "เลี้ยงกาแฟฉันสักแก้ว ☕",
+    tutorial: "วิธีใช้",
+    privacyPolicy: "นโยบายความเป็นส่วนตัว",
   },
   pl: {
     appTitle: "Prosta Przeglądarka Hex",
@@ -600,6 +646,8 @@ const data = {
     openSource: "Otwarte źródło na",
     foundUseful: "Jeśli to było przydatne, rozważ",
     buyCoffee: "Postaw mi kawę ☕",
+    tutorial: "Samouczek",
+    privacyPolicy: "Polityka prywatności",
   },
   nl: {
     appTitle: "Eenvoudige Hex-viewer",
@@ -625,6 +673,8 @@ const data = {
     openSource: "Open source op",
     foundUseful: "Als je dit nuttig vond, overweeg dan",
     buyCoffee: "Trakteer me op een koffie ☕",
+    tutorial: "Handleiding",
+    privacyPolicy: "Privacybeleid",
   },
   uk: {
     appTitle: "Простий HEX-переглядач",
@@ -650,6 +700,8 @@ const data = {
     openSource: "Відкритий код на",
     foundUseful: "Якщо це було корисно, підтримайте",
     buyCoffee: "Купіть мені каву ☕",
+    tutorial: "Посібник",
+    privacyPolicy: "Політика конфіденційності",
   },
 };
 

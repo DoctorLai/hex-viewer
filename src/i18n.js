@@ -23,7 +23,7 @@ for (const path in modules) {
 }
 
 export const DEFAULT_LANGUAGE = "en";
-const siteUrl = new URL(`${homepage}/`);
+export const siteUrl = new URL(`${homepage}/`);
 
 // Ordered list of supported languages with their native display names. Only
 // languages that have a matching locale file are exposed.

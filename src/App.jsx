@@ -12,6 +12,7 @@ import {
   getDirection,
   languageUrl,
   setPageLanguage,
+  siteUrl,
   translate,
 } from "./i18n";
 
@@ -252,6 +253,22 @@ export default function App({
               rel="noopener noreferrer"
             >
               {t("buyCoffee")}
+            </a>
+            <br />
+            <a
+              href={`${siteUrl.pathname}docs/`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("tutorial")}
+            </a>{" "}
+            |{" "}
+            <a
+              href="https://github.com/DoctorLai/hex-viewer/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("privacyPolicy")}
             </a>
             <br />
             <small className="app-version">Version: {appDate}</small>

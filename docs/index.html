@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hex Viewer Tutorial: How to Read a Hex Dump</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to open a file in a hex viewer, read the offset, hex and ASCII columns, search for bytes or text, and identify a file type by its first bytes."
+    />
+    <meta
+      name="keywords"
+      content="hex viewer tutorial, how to read a hex dump, view file as hex, hex offset, file signature, magic number, ASCII"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/hex-viewer/docs/" />
+    <link rel="stylesheet" href="/src/App.css" />
+    <style>
+      main,
+      footer {
+        max-width: 45rem;
+        margin-inline: auto;
+        font-family: sans-serif;
+      }
+
+      li,
+      p {
+        line-height: 1.5;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 0.75rem;
+        border: 1px solid #888;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #888;
+        text-align: left;
+      }
+
+      td code {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body class="app">
+    <script>
+      // Match the theme chosen in the app. This throws if site data is blocked.
+      try {
+        if (localStorage.getItem("darkMode") === "true") {
+          document.body.classList.add("dark");
+        }
+      } catch {}
+    </script>
+    <main>
+      <h1>Hex Viewer tutorial</h1>
+      <p>
+        Every file is a sequence of bytes. A hex viewer shows the value of each
+        byte, so you can look inside files that a text editor cannot display.
+        This page shows how to open a file, read and search its bytes, and work
+        out what type of file it is. <a href="../">Open Hex Viewer</a>
+      </p>
+
+      <h2>Open a file</h2>
+      <ol>
+        <li>
+          Open <a href="../">Hex Viewer</a> and choose a file, or drop one
+          anywhere on the page.
+        </li>
+        <li>
+          Check the file's name, size, and last modified date above the table.
+        </li>
+        <li>
+          Open another file to replace it, or select <strong>Clear</strong> to
+          remove it.
+        </li>
+      </ol>
+
+      <h2>Read the rows</h2>
+      <p>
+        Each row shows 16 bytes. This layout is called a hex dump. These are the
+        first two rows of a PNG image:
+      </p>
+      <pre><code>Offset    Hex                                              ASCII
+00000000  89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52  .PNG........IHDR
+00000010  00 00 02 80 00 00 01 e0 08 06 00 00 00 35 d1 dc  .............5..</code></pre>
+      <ul>
+        <li>
+          <strong>Offset</strong> is the position of the first byte in the row.
+          It counts from 0 in hexadecimal, so <code>00000010</code> is 16.
+        </li>
+        <li>
+          <strong>Hex</strong> shows each byte as two hexadecimal digits, from
+          <code>00</code> to <code>ff</code> (0 to 255).
+        </li>
+        <li>
+          <strong>ASCII</strong> shows the same bytes as text. A dot stands for
+          any byte that is not a printable ASCII character.
+        </li>
+      </ul>
+      <p>
+        In a PNG image, the second row starts with the size in pixels. Here the
+        width is <code>00 00 02 80</code>, which is 640, and the height is
+        <code>00 00 01 e0</code>, which is 480.
+      </p>
+
+      <h2>Search</h2>
+      <p>
+        The search box hides the rows that do not match. It checks all three
+        columns:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>You type</th>
+            <th>Rows you see</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>49 48</code> or <code>4948</code></td>
+            <td>Rows with the bytes <code>49 48</code></td>
+          </tr>
+          <tr>
+            <td><code>ihdr</code></td>
+            <td>Rows with this text, in upper or lower case</td>
+          </tr>
+          <tr>
+            <td><code>00000010</code></td>
+            <td>
+              The row at this offset, and rows with the bytes
+              <code>00 00 00 10</code>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Each row is searched separately, so bytes or text that continue on the
+        next row are not found. Search for a shorter part instead.
+      </p>
+
+      <h2>Copy or download the hex dump</h2>
+      <p>
+        <strong>Copy Hex Dump</strong> copies the rows as text.
+        <strong>Download</strong> saves them in a text file, such as
+        <code>photo.png.hex.txt</code> for <code>photo.png</code>. Both include
+        the whole file, even when a search hides some rows.
+      </p>
+
+      <h2>Identify a file by its first bytes</h2>
+      <p>
+        Many file types start with fixed bytes, called a signature or magic
+        number. If a file has the wrong extension or none at all, compare its
+        first bytes with this table:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Hex</th>
+            <th>ASCII</th>
+            <th>File type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>89 50 4e 47</code></td>
+            <td><code>.PNG</code></td>
+            <td>PNG image</td>
+          </tr>
+          <tr>
+            <td><code>ff d8 ff</code></td>
+            <td><code>...</code></td>
+            <td>JPEG image</td>
+          </tr>
+          <tr>
+            <td><code>47 49 46 38</code></td>
+            <td><code>GIF8</code></td>
+            <td>GIF image</td>
+          </tr>
+          <tr>
+            <td><code>25 50 44 46</code></td>
+            <td><code>%PDF</code></td>
+            <td>PDF document</td>
+          </tr>
+          <tr>
+            <td><code>50 4b 03 04</code></td>
+            <td><code>PK..</code></td>
+            <td>ZIP archive, including .docx, .xlsx, .jar, and .apk files</td>
+          </tr>
+          <tr>
+            <td><code>1f 8b</code></td>
+            <td><code>..</code></td>
+            <td>gzip archive</td>
+          </tr>
+          <tr>
+            <td><code>7f 45 4c 46</code></td>
+            <td><code>.ELF</code></td>
+            <td>Linux program or library</td>
+          </tr>
+          <tr>
+            <td><code>4d 5a</code></td>
+            <td><code>MZ</code></td>
+            <td>Windows program or library (.exe or .dll)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Plain text has no signature, but you can read it in the ASCII column.
+        Characters outside ASCII, such as é, appear as dots.
+      </p>
+
+      <h2>Large files</h2>
+      <p>
+        The viewer draws every row at once. A 1 MB file takes a few seconds to
+        open. A 10 MB file can take a minute, and the page does not respond
+        while it loads.
+      </p>
+
+      <h2>Your files stay on your device</h2>
+      <p>
+        Hex Viewer reads files in your browser and never uploads them. It
+        remembers your language and theme for your next visit, but not your
+        files.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/DoctorLai/hex-viewer/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run or change the viewer yourself, read the
+        <a href="https://github.com/DoctorLai/hex-viewer#readme">README</a>.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        may use cookies.
+        <a href="https://github.com/DoctorLai/hex-viewer/blob/main/PRIVACY.md"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/"
+          >Opt out of personalized ads</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

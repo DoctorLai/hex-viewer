@@ -16,8 +16,8 @@ export default defineConfig(() => ({
     {
       name: "localized-pages",
       enforce: "post",
-      async transformIndexHtml(html, { server, originalUrl }) {
-        if (!server) return;
+      async transformIndexHtml(html, { server, originalUrl, path }) {
+        if (!server || path !== "/index.html") return;
         const { renderPages } = await server.ssrLoadModule(
           "/scripts/render-pages.mjs",
         );
@@ -32,11 +32,18 @@ export default defineConfig(() => ({
           if (page.fileName === "index.html") index.source = page.source;
           else this.emitFile({ type: "asset", ...page });
         }
+        this.emitFile({
+          type: "asset",
+          fileName: "sitemap.xml",
+          source: module.renderSitemap(),
+        });
       },
     },
   ],
   build: {
     outDir: "dist",
+    // List new pages in the sitemap too (see scripts/render-pages.mjs).
+    rolldownOptions: { input: ["index.html", "docs/index.html"] },
   },
   test: {
     globals: true,
