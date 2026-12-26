@@ -168,7 +168,7 @@ export default function App({
       {fileInfo && (
         <div className="file-info">
           <p>
-            <strong>{t("file")}:</strong> {fileInfo.name} <br />
+            <strong>{t("file")}:</strong> <bdi>{fileInfo.name}</bdi> <br />
             <strong>{t("size")}:</strong> {fileInfo.size} <br />
             <strong>{t("size")} (B):</strong> {fileInfo.sizeInBytes} <br />
             <strong>{t("size")} (KB):</strong>{" "}
@@ -240,6 +240,7 @@ export default function App({
               href="https://github.com/doctorlai"
               target="_blank"
               rel="noopener noreferrer"
+              dir="ltr"
             >
               @justyy
             </a>

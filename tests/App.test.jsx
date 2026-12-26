@@ -113,13 +113,14 @@ describe("language selection", () => {
     expect(location.pathname).toBe("/hex-viewer/");
   });
 
-  it("shows bytes from left to right in right-to-left languages", async () => {
+  it("keeps bytes and file names in order in right-to-left languages", async () => {
     const { container } = render(<App />);
     await uploadFile();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "ar" } });
 
     expect(container.querySelector(".app").dir).toBe("rtl");
     expect(screen.getByRole("table").closest("[dir]").dir).toBe("ltr");
+    expect(screen.getByText("hello.bin").tagName).toBe("BDI");
   });
 });
 
