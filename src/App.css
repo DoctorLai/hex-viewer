@@ -1,4 +1,10 @@
+body {
+  margin: 0;
+}
+/* Fill the window, so that a file can be dropped anywhere in it. */
 .app {
+  box-sizing: border-box;
+  min-height: 100vh;
   font-family: monospace;
   padding: 20px;
   background: #f9f9f9;
