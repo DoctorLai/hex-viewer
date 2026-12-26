@@ -69,10 +69,17 @@ export default function App({
     reader.readAsArrayBuffer(file);
   };
 
+  // Chrome ignores choosing the file that the input already holds, even if the
+  // file has changed since.
+  const resetFileInput = () => {
+    fileInput.current.value = "";
+  };
+
   const handleDrop = (e) => {
     e.preventDefault();
     if (e.dataTransfer.files.length > 0) {
       handleFile(e.dataTransfer.files[0]);
+      resetFileInput();
     }
   };
 
@@ -110,8 +117,7 @@ export default function App({
     setHexData([]);
     setFileInfo(null);
     setQuery("");
-    // Browsers ignore choosing the same file again while the input still holds it.
-    fileInput.current.value = "";
+    resetFileInput();
   };
 
   const hasData = hexData.length > 0;
@@ -153,6 +159,7 @@ export default function App({
         ref={fileInput}
         type="file"
         aria-label={t("file")}
+        onClick={resetFileInput}
         onChange={handleUpload}
       />
 

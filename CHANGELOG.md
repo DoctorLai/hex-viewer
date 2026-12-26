@@ -24,7 +24,8 @@ by date instead.
   Urdu. `48 65 6c 6c 6f` was displayed as `6c 6c 6f 65 48`.
 - The app now works when the browser blocks cookies. Before, opening a file did
   nothing.
-- The same file can be opened again after **Clear**.
+- Opening the same file again now reloads it. Before, nothing happened, even
+  after **Clear** or if the file had changed.
 - A file can be dropped anywhere in the window. Dropping one below the footer
   used to open it in the browser instead. Dark mode now fills the window too.
 - Browsers set to Chinese for Hong Kong or Macau, or to `zh-Hant`, now get

@@ -234,8 +234,22 @@ describe("clear", () => {
     expect(screen.queryByText(/hello\.bin/)).not.toBeInTheDocument();
     expect(screen.queryByText("48 65 6c 6c 6f")).not.toBeInTheDocument();
   });
+});
 
-  it("resets the file input so that the same file can be opened again", async () => {
+describe("opening the same file again", () => {
+  // Chrome does not report a change while the input still holds that file.
+  it.each([
+    ["choosing a file", (input) => fireEvent.click(input)],
+    [
+      "dropping a file",
+      (input) =>
+        fireEvent.drop(input, { dataTransfer: { files: [makeFile()] } }),
+    ],
+    [
+      "clearing",
+      () => fireEvent.click(screen.getByRole("button", { name: /Clear/ })),
+    ],
+  ])("resets the file input when %s", async (_, action) => {
     render(<App />);
     await uploadFile();
     const input = screen.getByLabelText("File");
@@ -245,7 +259,7 @@ describe("clear", () => {
       writable: true,
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Clear/ }));
+    action(input);
 
     expect(input.value).toBe("");
   });
